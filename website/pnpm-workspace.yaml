@@ -7,6 +7,11 @@ overrides:
   # satori pins fflate 0.7.3, which has GHSA-px8p-9vwx-vf98 (fixed in 0.7.5).
   # Drop this once a satori release picks up the patched version.
   fflate: ^0.7.5
+  # svgo 4.1 pins css-select ^6, which caps domutils at 3.x and css-what at 7.x;
+  # their DoS advisories are fixed only in domutils 4.1.0 and css-what 8.1.0.
+  # css-select 7 picks those up. Drop these once svgo depends on css-select ^7.
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
 
 # Dependencies allowed to run install/build scripts. pnpm blocks lifecycle
 # scripts by default (v10+); allowBuilds replaces the old onlyBuiltDependencies.
