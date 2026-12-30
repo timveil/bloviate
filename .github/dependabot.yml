@@ -6,6 +6,12 @@ updates:
       interval: "daily"
     assignees:
       - "timveil"
+    ignore:
+      # pgjdbc 42.7.15 writes its metadata queries with OPERATOR(pg_catalog.~),
+      # which CockroachDB can't parse, so every Cockroach test fails (#748).
+      # Only this version is skipped; later releases are still proposed.
+      - dependency-name: "org.postgresql:postgresql"
+        versions: ["42.7.15"]
   # keeps the workflow actions (checkout, setup-java, …) current
   - package-ecosystem: "github-actions"
     directory: "/"
