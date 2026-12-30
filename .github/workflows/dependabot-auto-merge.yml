@@ -2,7 +2,10 @@ name: Dependabot Auto-Merge
 
 on:
   # Primary path: enable auto-merge as soon as Dependabot opens/updates a PR.
-  pull_request_target:
+  # pull_request, not pull_request_target: since early December 2026 the
+  # pull_request_target runs for Dependabot PRs fail with startup_failure.
+  # Dependabot-triggered pull_request runs still get the write permissions below.
+  pull_request:
     types: [opened, synchronize, reopened]
   # Fallback path: retry enabling auto-merge once CI finishes, in case the PR was
   # still in an "unstable" merge state when the primary path ran (race condition).
@@ -25,7 +28,7 @@ jobs:
   dependabot:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name == 'pull_request_target' && github.actor == 'dependabot[bot]'
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
     steps:
       - name: Dependabot metadata
         id: metadata

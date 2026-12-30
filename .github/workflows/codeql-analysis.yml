@@ -39,6 +39,11 @@ jobs:
       uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
       with:
         languages: ${{ matrix.language }}
+        # apidocs is javadoc output (Oracle's bundled jQuery scripts), committed
+        # so the site can serve it; findings there aren't in code we maintain.
+        config: |
+          paths-ignore:
+            - website/public/apidocs
 
     - if: matrix.language == 'java'
       run: |
